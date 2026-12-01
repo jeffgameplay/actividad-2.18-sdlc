@@ -35,13 +35,13 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: gitleaks/gitleaks-action@v2
 
-  dependencias:
+    dependencias:
     name: Analisis de dependencias (Trivy)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Escaneo con Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: fs
           scanners: vuln
