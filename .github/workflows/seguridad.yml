@@ -20,7 +20,7 @@ jobs:
       - name: Instalar Semgrep
         run: pip install semgrep
       - name: Escaneo SAST con Semgrep
-        run: semgrep scan --config p/owasp-top-ten --sarif --output semgrep.sarif
+        run: semgrep scan --config p/owasp-top-ten --sarif --output semgrep.sarif --error
       - name: Subir resultados a GitHub Security
         uses: github/codeql-action/upload-sarif@v3
         if: always()
@@ -35,7 +35,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: gitleaks/gitleaks-action@v2
 
-    dependencias:
+  dependencias:
     name: Analisis de dependencias (Trivy)
     runs-on: ubuntu-latest
     steps:
@@ -72,4 +72,4 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     steps:
-      - run: echo "Todos los controles superados. Desplegando a produccion..."S
+      - run: echo "Todos los controles superados. Desplegando a produccion..."
