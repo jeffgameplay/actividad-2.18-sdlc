@@ -1,0 +1,29 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.2
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.12.2
+    container_name: logstash
+    volumes:
+      - ./pipeline:/usr/share/logstash/pipeline:z
+      - C:/Users/Sergio:/usr/share/logstash/logs_app:z
+    ports:
+      - "5044:5044"
+      - "5000:5000"
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.12.2
+    container_name: kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - I18N_LOCALE=es
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=actividad215_clave_cifrado_alertas_kibana_000
+    ports:
+      - "5601:5601"
